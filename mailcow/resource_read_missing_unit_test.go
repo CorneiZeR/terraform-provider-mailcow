@@ -48,6 +48,9 @@ func TestReadOfAMissingObjectRemovesIt(t *testing.T) {
 		{"missing dkim", resourceDkim(), resourceDkimRead, "example.com", `{}`, true},
 		{"existing dkim", resourceDkim(), resourceDkimRead, "example.com",
 			`{"dkim_selector":"dkim","length":"2048","pubkey":"MIIB"}`, false},
+		{"missing oauth2 client", resourceOAuth2Client(), resourceOAuth2ClientRead, "7", `{}`, true},
+		{"existing oauth2 client", resourceOAuth2Client(), resourceOAuth2ClientRead, "7",
+			`{"id":7,"client_id":"abc","client_secret":"s3cret","redirect_uri":"https://app.example.com/cb","scope":"profile"}`, false},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

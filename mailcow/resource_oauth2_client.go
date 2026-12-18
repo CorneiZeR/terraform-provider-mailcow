@@ -106,6 +106,15 @@ func resourceOAuth2ClientRead(ctx context.Context, d *schema.ResourceData, m int
 		return diag.FromErr(err)
 	}
 
+	// An id mailcow holds no client for is answered with an empty object, as
+	// for a mailbox: gone from the state, so a refresh plans it anew and an
+	// import fails with "Cannot import non-existent remote object".
+	if oAuth2Client["id"] == nil {
+		log.Printf("[WARN] oauth2 client %s not found, removing it from the state", id)
+		d.SetId("")
+		return diags
+	}
+
 	err = setResourceData(resourceOAuth2Client(), d, &oAuth2Client, nil, nil)
 	if err != nil {
 		return diag.FromErr(err)
